@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Deep space background -->
+    <radialGradient id="space" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0e1a3a"/>
+      <stop offset="70%" stop-color="#050a1c"/>
+      <stop offset="100%" stop-color="#02040d"/>
+    </radialGradient>
+
+    <!-- Earth sphere: ocean blue with highlight -->
+    <radialGradient id="earth" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#5ab8ff"/>
+      <stop offset="45%" stop-color="#1a6fd4"/>
+      <stop offset="90%" stop-color="#0a2860"/>
+      <stop offset="100%" stop-color="#05142e"/>
+    </radialGradient>
+
+    <!-- Atmosphere halo -->
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="85%" stop-color="#5ab8ff" stop-opacity="0"/>
+      <stop offset="95%" stop-color="#5ab8ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#5ab8ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Continent gradient -->
+    <linearGradient id="land" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ab060"/>
+      <stop offset="100%" stop-color="#22693a"/>
+    </linearGradient>
+
+    <!-- Top highlight for 3D sphere effect -->
+    <radialGradient id="gloss" cx="30%" cy="25%" r="40%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="globe-clip">
+      <circle cx="512" cy="512" r="360"/>
+    </clipPath>
+  </defs>
+
+  <!-- Space background -->
+  <rect width="1024" height="1024" fill="url(#space)"/>
+
+  <!-- Tiny stars -->
+  <g fill="#ffffff">
+    <circle cx="140" cy="180" r="2.5" opacity="0.9"/>
+    <circle cx="880" cy="220" r="3"   opacity="0.85"/>
+    <circle cx="100" cy="760" r="2"   opacity="0.75"/>
+    <circle cx="920" cy="820" r="3"   opacity="0.9"/>
+    <circle cx="240" cy="100" r="1.5" opacity="0.7"/>
+    <circle cx="780" cy="920" r="2"   opacity="0.75"/>
+    <circle cx="60"  cy="420" r="1.8" opacity="0.6"/>
+    <circle cx="960" cy="520" r="2.2" opacity="0.8"/>
+  </g>
+
+  <!-- Atmosphere halo -->
+  <circle cx="512" cy="512" r="400" fill="url(#halo)"/>
+
+  <!-- Planet sphere -->
+  <circle cx="512" cy="512" r="360" fill="url(#earth)"/>
+
+  <!-- Continents (stylized), clipped to the sphere -->
+  <g clip-path="url(#globe-clip)" fill="url(#land)" stroke="#1a4a28" stroke-width="3" stroke-linejoin="round">
+    <!-- Africa + Europe -->
+    <path d="M 520 300
+             C 560 290, 600 310, 610 360
+             C 620 400, 590 430, 580 470
+             C 570 520, 600 560, 610 610
+             C 620 660, 590 720, 540 740
+             C 500 750, 470 720, 460 680
+             C 450 640, 430 600, 440 560
+             C 445 520, 470 480, 475 440
+             C 480 400, 495 340, 520 300 Z"/>
+    <!-- Scandinavia -->
+    <path d="M 550 240
+             C 580 245, 595 270, 590 305
+             C 585 325, 560 335, 540 325
+             C 520 315, 515 280, 530 260
+             C 540 248, 545 242, 550 240 Z"/>
+    <!-- Americas (left side) -->
+    <path d="M 320 360
+             C 360 350, 395 380, 395 430
+             C 395 470, 370 495, 355 530
+             C 345 570, 365 605, 360 640
+             C 350 690, 310 730, 270 710
+             C 240 695, 235 655, 250 625
+             C 265 590, 285 555, 280 520
+             C 275 485, 290 450, 300 415
+             C 305 390, 310 365, 320 360 Z"/>
+    <!-- North America top -->
+    <path d="M 245 300
+             C 290 285, 335 300, 355 335
+             C 365 355, 345 375, 320 380
+             C 290 385, 255 375, 240 355
+             C 230 340, 230 315, 245 300 Z"/>
+    <!-- Asia + Indonesia -->
+    <path d="M 660 380
+             C 720 375, 780 410, 790 460
+             C 795 500, 755 520, 720 510
+             C 690 502, 660 485, 645 460
+             C 635 440, 640 405, 660 380 Z"/>
+    <!-- Australia -->
+    <path d="M 700 640
+             C 740 635, 780 660, 785 690
+             C 790 715, 755 730, 720 720
+             C 690 712, 680 685, 685 665
+             C 688 652, 695 643, 700 640 Z"/>
+  </g>
+
+  <!-- Specular gloss on the sphere -->
+  <circle cx="512" cy="512" r="360" fill="url(#gloss)"/>
+
+  <!-- Subtle meridian/equator lines for extra detail -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2">
+    <ellipse cx="512" cy="512" rx="360" ry="120"/>
+    <ellipse cx="512" cy="512" rx="120" ry="360"/>
+  </g>
+
+  <!-- Orbit ring (tilted) -->
+  <g transform="translate(512 512) rotate(-28)">
+    <ellipse cx="0" cy="0" rx="435" ry="110" fill="none" stroke="#ffd17a" stroke-width="6" stroke-opacity="0.85"/>
+    <!-- Satellite on the orbit -->
+    <g transform="translate(430 -40) rotate(28)">
+      <rect x="-14" y="-10" width="28" height="20" rx="3" fill="#ffd17a" stroke="#fff" stroke-width="2"/>
+      <rect x="-46" y="-6"  width="28" height="12" fill="#ffd17a" stroke="#fff" stroke-width="1.5"/>
+      <rect x="18"  y="-6"  width="28" height="12" fill="#ffd17a" stroke="#fff" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>
