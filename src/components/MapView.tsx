@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import maplibregl, { Map as MLMap, GeoJSONSource } from 'maplibre-gl';
 import type { Aircraft, Ship, Satellite, Webcam, LayerId, SelectedObject } from '../types';
 import {
@@ -61,7 +61,7 @@ function loadIcon(map: MLMap, name: string, svgDataUri: string, size = 32): Prom
 export default function MapView({ aircraft, ships, satellites, webcams, visibility, onSelect }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
-  const readyRef = useRef(false);
+  const [ready, setReady] = useState(false);
 
   // init
   useEffect(() => {
@@ -343,7 +343,7 @@ export default function MapView({ aircraft, ships, satellites, webcams, visibili
         }
       }
 
-      readyRef.current = true;
+      setReady(true);
 
       // --- ISS blinking halo (toggles opacity every 600ms) ---
       let issBlinkOn = true;
@@ -404,38 +404,41 @@ export default function MapView({ aircraft, ships, satellites, webcams, visibili
       if (mm?._issBlinkTimer) window.clearInterval(mm._issBlinkTimer);
       map.remove();
       mapRef.current = null;
-      readyRef.current = false;
+      setReady(false);
     };
   }, [onSelect]);
 
-  // data updates
+  // data updates — re-run on both data changes AND when map becomes ready
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !readyRef.current) return;
+    if (!map || !ready) return;
     const src = map.getSource(SOURCE_IDS.aircraft) as GeoJSONSource | undefined;
     src?.setData(aircraftToGeoJson(aircraft));
-  }, [aircraft]);
+    console.log(`[MapView] pushed ${aircraft.length} aircraft to map`);
+  }, [aircraft, ready]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !readyRef.current) return;
+    if (!map || !ready) return;
     const src = map.getSource(SOURCE_IDS.ships) as GeoJSONSource | undefined;
     src?.setData(shipsToGeoJson(ships));
-  }, [ships]);
+  }, [ships, ready]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !readyRef.current) return;
+    if (!map || !ready) return;
     const src = map.getSource(SOURCE_IDS.satellites) as GeoJSONSource | undefined;
     src?.setData(satellitesToGeoJson(satellites));
-  }, [satellites]);
+    console.log(`[MapView] pushed ${satellites.length} satellites to map`);
+  }, [satellites, ready]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !readyRef.current) return;
+    if (!map || !ready) return;
     const src = map.getSource(SOURCE_IDS.cameras) as GeoJSONSource | undefined;
     src?.setData(webcamsToGeoJson(webcams));
-  }, [webcams]);
+    console.log(`[MapView] pushed ${webcams.length} webcams to map`);
+  }, [webcams, ready]);
 
   // visibility toggles — apply to BOTH circle and symbol variants + ISS layers
   useEffect(() => {
@@ -455,9 +458,9 @@ export default function MapView({ aircraft, ships, satellites, webcams, visibili
         map.setLayoutProperty(id, 'visibility', visibility.satellites ? 'visible' : 'none');
       }
     };
-    if (readyRef.current) apply();
+    if (ready) apply();
     else map.once('idle', apply);
-  }, [visibility]);
+  }, [visibility, ready]);
 
   return <div ref={containerRef} style={{ width: '100%', height: '100%' }} />;
 }
